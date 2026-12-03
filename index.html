@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muxammadsoli Adxamjonov | Web-dasturchi</title>
+  <meta name="description" content="Landing page va kichik biznes uchun saytlar. Telefon, planshet va kompyuterga mos.">
+  <meta name="author" content="Adxamjonov Muxammadsoli Ikromjon o‘g‘li">
+  <meta name="theme-color" content="#17181a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23e08f3e'/%3E%3Cpath d='M8 23V9l8 10 8-10v14' fill='none' stroke='%2317181a' stroke-width='3'/%3E%3C/svg%3E">
+
+  <!-- Shriftlar internetdan keladi. Yuklanmasa, kompyuterdagi shriftlar ishlaydi. -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant:wght@600;700&family=Jost:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="style.css">
+
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#asosiy">Asosiy qismga o‘tish</a>
+
+  <!-- 1. NAVIGATSIYA -->
+  <header class="header">
+    <a class="logo" href="#bosh">Muxammadsoli</a>
+    <p class="header-note">Landing page va kichik biznes uchun saytlar</p>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menyu">Menyu</button>
+    <nav class="nav" id="menyu" aria-label="Asosiy menyu">
+      <a href="#loyihalar">Loyihalar</a>
+      <a href="#xizmatlar">Xizmatlar</a>
+      <a href="#men-haqimda">Men haqimda</a>
+      <a href="#aloqa">Aloqa</a>
+    </nav>
+  </header>
+
+  <main id="asosiy" tabindex="-1">
+
+    <!-- 2. BOSH EKRAN -->
+    <section class="hero" id="bosh" aria-labelledby="bosh-sarlavha">
+      <picture class="hero-img">
+        <source media="(max-width: 719px)" srcset="images/bosh-telefon.jpg">
+        <img src="images/bosh.jpg" alt="" width="2160" height="1215" fetchpriority="high">
+      </picture>
+
+      <div class="hero-title">
+        <p class="kicker">Web-dasturchi</p>
+        <h1 id="bosh-sarlavha">
+          <span class="line line-1">G‘oyadan</span>
+          <span class="line line-2">saytgacha</span>
+        </h1>
+        <p class="aside"><span>Birga</span> bosqichma-bosqich boramiz</p>
+      </div>
+
+      <div class="hero-foot">
+        <div class="hero-text">
+          <p>G‘oyangizni telefonda ham, kompyuterda ham qulay ochiladigan saytga aylantiraman.</p>
+          <div class="actions">
+            <a class="btn btn-fill" href="#loyihalar">Loyihalarni ko‘rish</a>
+            <a class="btn btn-line" href="#aloqa">Bog‘lanish</a>
+          </div>
+        </div>
+        <a class="round" href="#loyihalar" aria-label="Pastga, loyihalarga o‘tish">
+          <svg class="ring" viewBox="0 0 160 160" aria-hidden="true">
+            <path id="aylana" d="M80 80m-66 0a66 66 0 1 1 132 0a66 66 0 1 1-132 0" fill="none"/>
+            <text><textPath href="#aylana" textLength="408">Loyihalar • Pastga tushing • </textPath></text>
+          </svg>
+          <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. LOYIHALAR -->
+    <section class="projects" id="loyihalar" aria-labelledby="loyihalar-sarlavha">
+      <h2 class="title" id="loyihalar-sarlavha">Loyihalar</h2>
+
+      <!-- Rasmni almashtirish: yangi skrinshotni images papkasiga soling,
+           keyin src ichidagi fayl nomini va alt matnini o‘zgartiring. -->
+
+      <!-- 3a. 90 kecha -->
+      <article class="project">
+        <img src="images/90-kecha-sayt.jpg" alt="90 kecha ilovasining ikki ekrani: kirish sahifasi va 23-kechaga yetgan hisoblagich" width="1620" height="990" loading="lazy">
+        <div class="project-body">
+          <h3>90 kecha</h3>
+          <div class="project-info">
+            <p>Tahajjud namozini 90 kecha davomida odatga aylantirishga yordam beradigan ilova. Namoz vaqtlarini ko‘rsatadi va o‘tgan kechalarni hisoblab boradi.</p>
+            <ul class="tags" aria-label="Ishlatilgan texnologiyalar">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Capacitor</li>
+            </ul>
+          </div>
+          <a class="btn btn-fill" href="https://90kecha.vercel.app" target="_blank" rel="noopener" aria-label="Saytni ko‘rish: 90 kecha">Saytni ko‘rish</a>
+        </div>
+      </article>
+
+      <!-- 3b. WebDevPro -->
+      <article class="project">
+        <img src="images/webdevpro-sayt.jpg" alt="WebDevPro bosh sahifasi: “0 dan Web Dasturchi bo‘l!” sarlavhasi va yon menyu" width="1620" height="990" loading="lazy">
+        <div class="project-body">
+          <h3>WebDevPro</h3>
+          <div class="project-info">
+            <p>Web-dasturlashni noldan o‘rganuvchilar uchun 30 kunlik o‘quv sayti. Darslar, amaliy loyihalar va haftalik imtihonlar bor, o‘quvchi qayerga yetgani saqlanib turadi.</p>
+            <ul class="tags" aria-label="Ishlatilgan texnologiyalar">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+            </ul>
+          </div>
+          <a class="btn btn-fill" href="https://web-dev-pro-coral.vercel.app" target="_blank" rel="noopener" aria-label="Saytni ko‘rish: WebDevPro">Saytni ko‘rish</a>
+        </div>
+      </article>
+
+      <!-- 3c. AI simulyatori -->
+      <article class="project">
+        <img src="images/simulyator-sayt.jpg" alt="AI simulyatori ekrani: hokimlik binosi va oldidagi maydonning 3D xaritasi" width="1620" height="990" loading="lazy">
+        <div class="project-body">
+          <h3>AI simulyatori</h3>
+          <div class="project-info">
+            <p>Rahbarlar murakkab vaziyatda qaror qabul qilishni mashq qiladigan simulyator. Foydalanuvchi 3D xaritada kuchlarni taqsimlaydi, videoli savollarga javob beradi va natijasini ko‘radi.</p>
+            <ul class="tags" aria-label="Ishlatilgan texnologiyalar">
+              <li>HTML</li>
+              <li>CSS</li>
+              <li>JavaScript</li>
+              <li>Three.js</li>
+            </ul>
+          </div>
+          <a class="btn btn-fill" href="https://adhamjonovmuhammadsoli-web.github.io/hokimiyat-simulyator/" target="_blank" rel="noopener" aria-label="Saytni ko‘rish: AI simulyatori">Saytni ko‘rish</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. XIZMATLAR -->
+    <section class="services" id="xizmatlar" aria-labelledby="xizmatlar-sarlavha">
+      <h2 class="title" id="xizmatlar-sarlavha">Xizmatlar</h2>
+      <ul>
+        <li>
+          <h3>Landing page yaratish</h3>
+          <p>Bitta mahsulot, xizmat yoki tadbir uchun bir sahifali sayt. Mehmon taklifingizni tushunadi va sizga yozish yoki qo‘ng‘iroq qilish tugmasini darrov topadi.</p>
+        </li>
+        <li>
+          <h3>Kichik biznes uchun sayt</h3>
+          <p>Xizmatlaringiz, narxlaringiz, manzilingiz va aloqa ma’lumotlaringiz bitta joyda turadi. Mijozlarga bir xil savolga qayta-qayta javob berish o‘rniga havola yuborasiz.</p>
+        </li>
+        <li>
+          <h3>Mavjud sayt dizaynini yaxshilash</h3>
+          <p>Saytingiz bor, lekin eskirgan yoki chalkash bo‘lsa, uning ko‘rinishini yangilab, matn va tugmalarni tartibga keltiraman.</p>
+        </li>
+        <li>
+          <h3>Telefon va planshetga moslashtirish</h3>
+          <p>Kichik ekranda matn mayda, tugmalar tor yoki sahifa yon tomonga surilib ketayotgan bo‘lsa, shuni tuzataman.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. MEN HAQIMDA -->
+    <section class="about" id="men-haqimda" aria-labelledby="men-sarlavha">
+      <h2 class="title" id="men-sarlavha">Men haqimda</h2>
+      <div class="about-grid">
+        <!-- O‘z suratingizni qo‘ymoqchi bo‘lsangiz, src va alt ni almashtiring (tik surat, 4:5). -->
+        <img src="images/men-haqimda.jpg" alt="Kechki quyosh yoritgan tog‘ yonidan o‘tgan yo‘l" width="900" height="1125" loading="lazy">
+        <div class="about-text">
+          <p class="lead">Salom, men Muxammadsoli. Web-saytlar yarataman va hozir yangi buyurtmalar ustida ishlashga tayyorman.</p>
+          <p>Ishni savoldan boshlayman: saytingizga kim kiradi va u yerda nima qilishi kerak? Javob aniq bo‘lsa, ortiqcha sahifa va bezaklarga ehtiyoj qolmaydi.</p>
+          <p>Texnik atamalarni bilishingiz shart emas. G‘oyangizni o‘z so‘zlaringiz bilan aytib bering, qolganini birga aniqlaymiz.</p>
+          <dl class="facts">
+            <div><dt>To‘liq ism</dt><dd>Adxamjonov Muxammadsoli Ikromjon o‘g‘li</dd></div>
+            <div><dt>Tajriba</dt><dd>Professional</dd></div>
+            <div><dt>Joylashuv</dt><dd>Andijon, Toshkent</dd></div>
+          </dl>
+        </div>
+      </div>
+      <!-- Sahifa surilganda yon tomonga siljiydigan katta yozuv -->
+      <p class="drift" aria-hidden="true"><span>Muxammadsoli Adxamjonov Muxammadsoli Adxamjonov</span></p>
+    </section>
+
+    <!-- 6. ALOQA -->
+    <section class="contact" id="aloqa" aria-labelledby="aloqa-sarlavha">
+      <div class="contact-panel">
+        <img src="images/aloqa.jpg" alt="" width="1980" height="1080" loading="lazy">
+        <div class="contact-in">
+          <h2 id="aloqa-sarlavha"><span>Loyihangiz bormi?</span> Keling, gaplashamiz</h2>
+          <p>Qanday sayt kerakligini bir-ikki gapda yozing. Tayyor reja bo‘lishi shart emas.</p>
+          <div class="actions">
+            <a class="btn btn-fill" href="https://t.me/adkhamjono_v" target="_blank" rel="noopener">Telegramda yozish</a>
+            <a class="btn btn-line" href="mailto:adhamjonovmuhammadsoli@gmail.com">Email yuborish</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. PASTKI QISM -->
+  <footer class="footer">
+    <p>© <span id="yil"></span> Muxammadsoli Adxamjonov</p>
+    <nav aria-label="Ijtimoiy tarmoqlar">
+      <a href="https://t.me/adkhamjono_v" target="_blank" rel="noopener">Telegram</a>
+      <a href="https://www.instagram.com/__adkhamjonov_/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://github.com/adhamjonovmuhammadsoli-web" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </footer>
+
+  <p class="toast" id="xabar" role="status"></p>
+</body>
+</html>

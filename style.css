@@ -1,0 +1,217 @@
+/* ---------- Asosiy sozlamalar: rang va shriftni shu yerdan o‘zgartiring ---------- */
+:root {
+  color-scheme: dark;
+  --coal: #17181a;        /* asosiy fon */
+  --slate: #494a4b;       /* ikki tusli fon: to‘q tomoni */
+  --stone: #bdbdbb;       /* ikki tusli fon: och tomoni */
+  --paper: #f6f3ee;       /* asosiy matn */
+  --mist: #b9b6b0;        /* ikkinchi darajali matn */
+  --amber: #e08f3e;       /* yagona urg‘u rangi */
+
+  --serif: "Cormorant", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: "Jost", "Century Gothic", "Segoe UI", system-ui, Roboto, Arial, sans-serif;
+  --gutter: clamp(20px, 5.5vw, 104px);
+  --header: 84px;
+  --ease: cubic-bezier(.2, .75, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) - 8px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--coal); color: var(--paper); font: 400 1.125rem/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
+ul { list-style: none; }
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; }
+main:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; }
+
+h1, h2, h3 { font-family: var(--serif); font-weight: 700; text-transform: uppercase; line-height: .9; font-variant-numeric: lining-nums; }
+.title { font-size: clamp(3rem, 10.4vw, 10.5rem); letter-spacing: -.015em; }
+
+.skip { position: fixed; left: 16px; top: -90px; z-index: 30; padding: 12px 18px; background: var(--paper); color: var(--coal); }
+.skip:focus { top: 12px; }
+
+/* ---------- Tugmalar ---------- */
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 54px; padding: 8px 28px; border: 1.5px solid transparent; border-radius: 999px;
+  font-weight: 600; font-size: 1.0625rem; line-height: 1.2; text-align: center; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+.btn-fill { background: var(--amber); color: var(--coal); }
+.btn-line { border-color: var(--paper); }
+.btn:active { transform: translateY(1px); }
+
+/* Havola hali kiritilmagan bo‘lsa, belgi tugma ichida ko‘rinadi.
+   Haqiqiy havola qo‘yilgach, u o‘zi yo‘qoladi. */
+[data-missing]::after { content: attr(data-missing); font-size: .8125rem; font-weight: 500; }
+
+/* ---------- 1. Navigatsiya ---------- */
+.header { position: fixed; inset: 0 0 auto; z-index: 20; display: flex; align-items: center; gap: 28px; min-height: var(--header); padding-inline: var(--gutter); transition: background-color .3s; }
+.header.is-solid { background: var(--coal); }
+.logo { font: 700 1.75rem/1 var(--serif); text-decoration: none; }
+.logo::first-letter { color: var(--amber); font-size: 1.35em; }
+.header-note { max-width: 15em; font-size: .9375rem; line-height: 1.3; }
+.nav { display: flex; gap: clamp(22px, 3.4vw, 56px); margin-left: auto; }
+.nav a { padding-block: 10px; font-weight: 500; text-decoration: none; background: linear-gradient(var(--amber), var(--amber)) 0 calc(100% - 6px) / 0 2px no-repeat; transition: background-size .35s var(--ease); }
+.nav a:hover, .nav a[aria-current] { background-size: 100% 2px; }
+.menu-btn { display: none; }
+
+/* ---------- 2. Bosh ekran ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; min-height: max(620px, 100svh); padding: calc(var(--header) + 4svh) var(--gutter) clamp(28px, 5svh, 56px); }
+.hero-img { position: absolute; inset: 0; z-index: -1; }
+.hero-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.hero-img::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(15 16 18 / .74), rgb(15 16 18 / .24) 48%, rgb(15 16 18 / .72)); }
+
+.kicker { color: #f3a95b; font-size: clamp(1.125rem, 1.7vw, 1.625rem); font-weight: 500; margin-bottom: .5em; }
+.hero-title { --h: min(13.6vw, 34svh, 17.5rem); position: relative; }
+h1 { font-size: var(--h); line-height: .84; letter-spacing: -.02em; }
+.line { display: block; width: fit-content; }
+.line-1 { margin-left: -.035em; }
+.line-2 { margin-left: .62em; }
+.aside { position: absolute; left: calc(var(--h) * 5.05); top: clamp(48px, 6.4vw, 100px); width: 9.5em; line-height: 1.3; }
+.aside span { display: block; color: #f3a95b; font: 600 clamp(1.75rem, 3vw, 3rem)/1.1 var(--serif); }
+
+.hero-foot { display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+.hero-text { display: grid; gap: 22px; }
+.hero-text p { max-width: 27em; font-size: 1.1875rem; line-height: 1.45; }
+
+.round { position: relative; flex: none; display: grid; place-items: center; width: 148px; aspect-ratio: 1; border-radius: 50%; }
+.round::before { content: ""; position: absolute; inset: 37px; border-radius: 50%; background: var(--amber); transition: inset .4s var(--ease); }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; animation: spin 24s linear infinite; }
+.ring text { fill: var(--paper); font: 500 17px var(--sans); }
+.arrow { position: relative; width: 26px; fill: none; stroke: var(--coal); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes spin { to { transform: rotate(1turn); } }
+
+/* ---------- 3. Loyihalar: ikki tusli fon ustida suzib turgan kadrlar ---------- */
+.projects { display: grid; gap: clamp(40px, 7vw, 96px); padding: clamp(72px, 10vw, 150px) var(--gutter) clamp(80px, 11vw, 170px); background: linear-gradient(90deg, var(--slate) 50%, var(--stone) 50%); }
+/* Sarlavha rangi fon bilan birga o‘rtada almashadi */
+.projects .title { animation: none; }
+@media (min-width: 720px) {
+  .projects .title { padding-bottom: .1em; color: transparent; background: linear-gradient(90deg, var(--paper) 50%, var(--coal) 50%); -webkit-background-clip: text; background-clip: text; }
+}
+.project { position: relative; overflow: hidden; background: var(--coal); box-shadow: 0 40px 70px -24px rgb(16 14 12 / .7); }
+.project > img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; transition: scale 1.2s var(--ease); }
+.project-body { display: grid; gap: 22px; padding: 28px 24px 30px; }
+.project h3 { font-size: clamp(2.75rem, 7.4vw, 7.5rem); letter-spacing: -.015em; overflow-wrap: anywhere; }
+.project-info { display: grid; gap: 10px; align-content: end; }
+.project-info p { max-width: 30em; line-height: 1.45; }
+.tags { display: flex; flex-wrap: wrap; gap: 2px 22px; color: #f3a95b; font-weight: 500; }
+
+@media (min-width: 900px) {
+  .project { height: min(calc(100svh - var(--header) - 40px), 52vw); min-height: 480px; }
+  .project > img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
+  .project::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgb(13 14 16 / .9) 88%); }
+  .project-body { position: absolute; inset: auto 0 0; z-index: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 20px 40px; padding: 0 clamp(28px, 3.4vw, 60px) clamp(28px, 3.2vw, 52px); }
+  .project h3 { grid-column: 1 / -1; }
+  .projects .project { position: sticky; top: calc(var(--header) + 16px); }
+  .project:has(:focus-visible) { z-index: 1; }
+}
+@media (min-width: 900px) and (max-height: 600px) { .projects .project { position: relative; top: 0; } }
+
+/* ---------- 4. Xizmatlar ---------- */
+.services { display: grid; gap: clamp(40px, 6vw, 88px); padding: clamp(80px, 11vw, 170px) var(--gutter); }
+.services ul { display: grid; gap: clamp(44px, 5vw, 80px) clamp(40px, 8vw, 140px); }
+.services li { display: grid; gap: 16px; align-content: start; }
+.services h3 { font-size: clamp(2rem, 3.7vw, 3.75rem); line-height: 1; text-transform: none; text-wrap: balance; transition: color .3s; }
+.services li:hover h3 { color: var(--amber); }
+.services li p { max-width: 34em; color: var(--mist); }
+@media (min-width: 800px) {
+  .services ul { grid-template-columns: 1fr 1fr; }
+  .services li:nth-child(even) { translate: 0 clamp(32px, 5vw, 80px); }
+  .services { padding-bottom: clamp(130px, 17vw, 260px); }
+}
+
+/* ---------- 5. Men haqimda ---------- */
+.about { position: relative; overflow: hidden; padding: clamp(72px, 10vw, 150px) 0 0; background: var(--stone); color: var(--coal); }
+.about .title { padding-inline: var(--gutter); margin-bottom: clamp(36px, 5vw, 72px); }
+.about-grid { display: grid; gap: 40px clamp(40px, 7vw, 120px); padding-inline: var(--gutter); }
+.about-grid img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 40px 70px -24px rgb(16 14 12 / .6); }
+.about-text { display: grid; gap: 20px; align-content: start; }
+.about-text p { max-width: 35em; }
+.about-text .lead { font: 700 clamp(1.875rem, 3.2vw, 3.25rem)/1.08 var(--serif); text-wrap: pretty; margin-bottom: 8px; }
+.facts { display: grid; gap: 18px 40px; margin-top: 16px; }
+.facts dd { font-weight: 600; font-size: 1.25rem; line-height: 1.3; }
+.drift { margin-top: clamp(24px, 3vw, 48px); font: 700 clamp(5.5rem, 17vw, 18rem)/.8 var(--serif); letter-spacing: -.02em; white-space: nowrap; padding-bottom: .16em; color: var(--coal); }
+.drift span { display: inline-block; padding-left: var(--gutter); will-change: transform; }
+@media (min-width: 800px) {
+  .about-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .about-grid img { position: relative; max-height: 78svh; }
+  .facts { grid-template-columns: auto auto; justify-content: start; }
+  .facts div:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- 6. Aloqa ---------- */
+.contact { padding: clamp(20px, 2.4vw, 40px) clamp(12px, 2.4vw, 40px) 0; }
+.contact-panel { position: relative; isolation: isolate; overflow: hidden; display: grid; align-items: end; min-height: min(820px, 88svh); border-radius: 24px; }
+.contact-panel > img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.contact-panel::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgb(13 14 16 / 0), rgb(13 14 16 / .6) 70%); }
+.contact-in { display: grid; gap: 26px; padding: clamp(28px, 5vw, 80px) clamp(22px, 4vw, 72px); }
+.contact h2 { font-size: clamp(2.75rem, 9.6vw, 10rem); line-height: .88; letter-spacing: -.015em; }
+.contact h2 span { display: block; margin-bottom: .35em; color: #f3a95b; font-size: clamp(1.75rem, 3.2vw, 3.25rem); line-height: 1.1; letter-spacing: 0; text-transform: none; }
+.contact-in > p { max-width: 28em; font-size: 1.1875rem; line-height: 1.45; }
+
+/* ---------- 7. Pastki qism ---------- */
+.footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px; padding: 36px var(--gutter) 40px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 14px 32px; }
+.footer a { display: inline-flex; flex-direction: column; cursor: pointer; text-underline-offset: 6px; text-decoration-color: var(--amber); transition: color .2s; }
+.footer a:hover { color: var(--amber); }
+
+.toast { position: fixed; z-index: 40; left: 50%; bottom: 24px; width: max-content; max-width: min(520px, calc(100vw - 32px)); padding: 14px 22px; border-radius: 14px; background: var(--paper); color: var(--coal); line-height: 1.4; translate: -50% 20px; opacity: 0; visibility: hidden; transition: opacity .25s, translate .25s, visibility .25s; }
+.toast.is-on { opacity: 1; translate: -50% 0; visibility: visible; }
+
+@media (hover: hover) {
+  .btn-fill:hover { background: var(--paper); }
+  .btn-line:hover { background: var(--paper); color: var(--coal); }
+  .round:hover::before { inset: 30px; }
+  .project:hover > img { scale: 1.035; }
+}
+
+/* ---------- Planshet va telefon ---------- */
+@media (max-width: 1099px) { .header-note { display: none; } }
+@media (max-width: 719px) {
+  :root { --header: 72px; }
+  body { font-size: 1.0625rem; }
+  .hero { padding-top: calc(var(--header) + 5svh); }
+  .hero-title { --h: 14.8vw; }
+  .contact h2 { font-size: min(3.75rem, 11.2vw); }
+  h1 { line-height: .92; }
+  .line-2 { margin-left: 0; }
+  .aside { position: static; width: auto; margin-top: 18px; }
+  .hero-foot { align-items: stretch; }
+  .hero-text { flex: 1; }
+  .round { display: none; }
+  .actions .btn, .project .btn { width: 100%; }
+  .projects { background: linear-gradient(180deg, var(--slate) 50%, var(--stone) 50%); padding-inline: 16px; }
+
+  .js .menu-btn { display: block; position: relative; z-index: 1; margin-left: auto; min-height: 46px; padding: 0 20px; border: 1.5px solid var(--paper); border-radius: 999px; background: transparent; font-weight: 600; cursor: pointer; }
+  html:has(.nav.is-open) { overflow: hidden; }
+  .js .logo { position: relative; z-index: 1; }
+  .js .nav { position: fixed; inset: 0; height: 100dvh; flex-direction: column; justify-content: center; gap: 4px; margin: 0; padding: var(--header) var(--gutter) 32px; background: var(--coal); visibility: hidden; opacity: 0; transition: opacity .25s, visibility .25s; }
+  .js .nav.is-open { visibility: visible; opacity: 1; }
+  .js .nav a { width: fit-content; padding-block: 6px; font: 700 clamp(2.5rem, 13vw, 3.75rem)/1.1 var(--serif); }
+  html:not(.js) .header { position: static; flex-wrap: wrap; padding-block: 12px; }
+  html:not(.js) .nav { flex-wrap: wrap; gap: 0 20px; margin: 0; }
+}
+
+/* ---------- Harakat ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-img img { animation: settle 2.4s var(--ease) both; }
+  .line-1 { animation: from-left 1.3s var(--ease) both; }
+  .line-2 { animation: from-right 1.3s var(--ease) both; }
+  @keyframes settle { from { scale: 1.1; } }
+  @keyframes from-left { from { transform: translateX(-9vw); opacity: .2; } }
+  @keyframes from-right { from { transform: translateX(9vw); opacity: .2; } }
+
+  /* Sarlavhalar sahifa surilganda yon tomondan joyiga keladi. Matn doim ko‘rinib turadi. */
+  @supports (animation-timeline: view()) {
+    .title:not(.projects .title) { animation: slide linear both; animation-timeline: view(); animation-range: entry 0% cover 38%; }
+    @keyframes slide { from { transform: translateX(-7vw); opacity: .4; } }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
